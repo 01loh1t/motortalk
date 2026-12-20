@@ -62,7 +62,10 @@ async function fetchF1(){
         nextF1Race = pickNextRace(f1Data.MRData.RaceTable.Races, race => race.date);
         if(nextF1Race) break;
     }
-    if(!nextF1Race) return;
+    if(!nextF1Race){
+        console.log(`F1: no upcoming races published for ${year} or ${year + 1} yet (off-season)`);
+        return;
+    }
 
     // Jolpica returns coordinates directly, so circuitCoordinates.js is not needed here
     const location = nextF1Race.Circuit.Location;
@@ -95,7 +98,10 @@ async function fetchBlacktopSeries(series, apiPath){
         nextRace = pickNextRace(data.data || [], race => race.dateStart, race => race.status === 'scheduled');
         if(nextRace) break;
     }
-    if(!nextRace) return;
+    if(!nextRace){
+        console.log(`${series}: no upcoming races published for ${year} or ${year + 1} yet (off-season)`);
+        return;
+    }
 
     // Blacktop does not return coordinates, so the circuit name is looked up in backend/data/circuitCoordinates.js
     // {0,0} is a safe fallback if a circuit name is ever missing from that table

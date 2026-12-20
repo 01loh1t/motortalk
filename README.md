@@ -17,7 +17,7 @@ Log in as `pit_patrick` with the password `Demo1234`. It's hosted on Render's fr
 - **Feeds:** a *Recommended* feed and a *Following* feed, both filtered by series.
 - **Social:** follow and unfollow users, like and dislike posts (toggles, one reaction per user), and a profile page (the "Garage") with follower counts, bio and profile picture.
 - **Search:** find users by username, or posts by their text.
-- **Next race card:** the next F1, WEC and MotoGP race, with circuit weather from OpenWeatherMap. Race data is fetched from the Jolpica and Blacktop APIs when the server starts and cached in MongoDB.
+- **Next race card:** the next F1, WEC and MotoGP race, with circuit weather from OpenWeatherMap. Race data is fetched from the Jolpica and Blacktop APIs when the server starts and cached in MongoDB. If the current season is over, the next season's calendar is checked instead.
 - **PitWall AI chat:** a motorsport-only assistant powered by Google Gemini.
 - **Themes:** dark and light mode, plus accent colours for each series.
 - **Hand-written multipart parser:** image uploads are parsed without libraries like multer.
@@ -62,6 +62,8 @@ npm start
 Open **http://localhost:8080**. Log in as any demo user, for example `pit_patrick`, `itsjanesmith`, `franco11` or `sarah_trackside`, with the password **`Demo1234`**.
 
 The API keys in `.env` are optional. Without them, the site still works, but the PitWall chat, the WEC and MotoGP race cards, and the weather won't load. The F1 race card needs no key.
+
+> **Off-season note (December 2026):** all three 2026 seasons have finished, and the 2027 calendars haven't been published by the race data APIs yet, so the live demo's race card shows *"Schedule unavailable"*. Nothing needs to change in the code. The server re-checks the calendars every time it starts (Render's free instances restart after inactivity), so the 2027 races appear automatically once they're published.
 
 ## Deployment
 
