@@ -9,7 +9,8 @@ import session from 'express-session';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import { connectDB } from './db.js';
+import { connectDB, database, usersCollection } from './db.js';
+import { seedDatabase } from './seed/seedDatabase.js';
 import { fetchAndStoreRaceData } from './raceData.js';
 
 import usersRouter from './routes/users.js';
@@ -31,6 +32,9 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+
+// hosting platforms like Render sit in front of the app as a proxy, so Express is told to trust it
+app.set('trust proxy', 1);
 
 // Parses incoming JSON request bodies, so request.body works in every route
 app.use(express.json());
@@ -70,6 +74,13 @@ app.use('/raceweekend', raceweekendRouter);
 // then starts the server
 async function startServer(){
     await connectDB();
+
+    // a brand-new database (e.g. a fresh deployment) gets the demo users and posts automatically
+    if(await usersCollection.countDocuments({}) === 0){
+        console.log('Empty database found, loading demo data...');
+        await seedDatabase(database);
+    }
+
     fetchAndStoreRaceData();
 
     const server = app.listen(PORT, () => {

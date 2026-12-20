@@ -5,6 +5,9 @@ A social network for motorsport fans, covering **F1, WEC and MotoGP**. Users sig
 Built with **Node.js, Express and MongoDB**, with a plain HTML, CSS and JavaScript frontend (no frameworks).
 Built for **CST2120 – Web Applications and Databases** (Middlesex University Mauritius, Year 2, 2026).
 
+### ▶ [Try the live demo](https://motortalk.onrender.com)
+Log in as `pit_patrick` with the password `Demo1234`. It's hosted on Render's free plan, so the first load after a quiet period can take about a minute while the server wakes up.
+
 ![MotorTalk in WEC and MotoGP themes](docs/themes.png)
 
 ## Features
@@ -60,6 +63,12 @@ Open **http://localhost:8080**. Log in as any demo user, for example `pit_patric
 
 The API keys in `.env` are optional. Without them, the site still works, but the PitWall chat, the WEC and MotoGP race cards, and the weather won't load. The F1 race card needs no key.
 
+## Deployment
+
+The app is deployed on **Render** (web service) with **MongoDB Atlas** (free cluster). `render.yaml` is a Render Blueprint. Choose **New → Blueprint**, pick this repo, and paste the Atlas connection string and any API keys when asked. On first start, the server sees the empty database and loads the demo data automatically.
+
+On the free plan, uploaded images are stored on the server's temporary disk, so they disappear when the service restarts. A production version would store them in object storage such as S3 or Cloudinary.
+
 ## API overview
 
 | Method | Route | Purpose |
@@ -91,6 +100,7 @@ backend/
   raceData.js           fetches and caches the next race and weather
   routes/               users, login, contents, follow, feed, profile, uploads, chat, raceweekend
   seed/                 demo data and seed script
+render.yaml             Render deployment blueprint
 ```
 
 ## Note
