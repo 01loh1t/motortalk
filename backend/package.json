@@ -1,0 +1,22 @@
+{
+  "name": "motortalk",
+  "version": "1.0.0",
+  "description": "Motorsport social network: Express + MongoDB backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed/seed.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mongodb": "^7.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

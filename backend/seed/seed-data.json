@@ -1,0 +1,427 @@
+{
+  "users": [
+    {
+      "name": "Patrick Daniel",
+      "age": "30",
+      "series": "WEC",
+      "team": "Toyota",
+      "username": "pit_patrick",
+      "email": "patrick@example.com",
+      "profilePicture": "/uploads/profiles/demo-patrick.png",
+      "bio": "WEC fan since my first Le Mans watch. Cmon Toyota😎"
+    },
+    {
+      "name": "Jane Smith",
+      "age": "20",
+      "series": "F1",
+      "team": "Ferrari",
+      "username": "itsjanesmith",
+      "email": "jane@example.com",
+      "profilePicture": null,
+      "bio": "Ferrari fan through the highs and the lows💪💪💪"
+    },
+    {
+      "name": "Franco Alvarez",
+      "age": "19",
+      "series": "MotoGP",
+      "team": "Ducati",
+      "username": "franco11",
+      "email": "franco@example.com",
+      "profilePicture": "/uploads/profiles/demo-franco.png",
+      "bio": "Marc Marquez is the GOAT"
+    },
+    {
+      "name": "Sarah Jones",
+      "age": "23",
+      "series": "F1",
+      "team": "Alpine",
+      "username": "sarah_trackside",
+      "email": "sarah@example.com",
+      "profilePicture": "/uploads/profiles/demo-sarah.png",
+      "bio": "Pierre Gasly for the podium!!"
+    }
+  ],
+  "contents": [
+    {
+      "text": "I knew Silverstone was going to be chaotic this year. Antonelli looked untouchable in the final stint and going for the win until that wheel shield failure. Suddenly it’s Leclerc taking his first win at Silverstone under a Safety Car after Verstappen binned it at Stowe. Russell and Hamilton also closed the gap at the top of the driver’s championship.",
+      "series": "F1",
+      "types": [
+        "GrandPrix"
+      ],
+      "username": "pit_patrick",
+      "createdAt": "2026-07-06T12:32:21.812000Z",
+      "likedBy": [
+        "itsjanesmith"
+      ],
+      "dislikedBy": [
+        "sarah_trackside"
+      ],
+      "authorProfilePicture": "/uploads/profiles/demo-patrick.png"
+    },
+    {
+      "text": "Mercedes may have the better engine but Ferrari is proving to be more reliable and having less dnfs this season. Mercedes will want to respond fast with their issues as their competitors are closing the gap.",
+      "series": "F1",
+      "types": [
+        "TechTalk"
+      ],
+      "username": "pit_patrick",
+      "createdAt": "2026-07-06T12:32:55.276000Z",
+      "likedBy": [
+        "itsjanesmith",
+        "sarah_trackside"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-patrick.png"
+    },
+    {
+      "text": "Still buzzing from Toyota’s Le Mans win. Beating BMW by barely 10 seconds after everything that race throws at you is ridiculous. First win there since 2022 for them and it could not have been tighter. Rast and Frijns are only 4 points back in the drivers’ standings with the championship still open.",
+      "series": "WEC",
+      "types": [
+        "GrandPrix"
+      ],
+      "username": "pit_patrick",
+      "createdAt": "2026-07-06T12:34:01.105000Z",
+      "likedBy": [
+        "franco11"
+      ],
+      "dislikedBy": [
+        "itsjanesmith"
+      ],
+      "authorProfilePicture": "/uploads/profiles/demo-patrick.png"
+    },
+    {
+      "text": "Porsche walking away from Hypercar entirely still doesn’t sit right with me. One of the most historic names in Le Mans history and they’re just gone from the top class for 2026. Meanwhile Genesis rock up as a brand new manufacturer and Toyota’s fighting for wins again. WEC’s grid looks completely different to two years ago.",
+      "series": "WEC",
+      "types": [
+        "HotTake"
+      ],
+      "username": "pit_patrick",
+      "createdAt": "2026-07-06T12:34:56.373000Z",
+      "likedBy": [
+        "itsjanesmith",
+        "sarah_trackside",
+        "franco11"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-patrick.png"
+    },
+    {
+      "text": "Bezzecchi getting suspended for slapping a marshal and then crashing out at Assen has basically handed Martín the championship lead. Wild couple of weeks.",
+      "series": "MotoGP",
+      "types": [
+        "HotTake"
+      ],
+      "username": "pit_patrick",
+      "createdAt": "2026-07-06T12:35:35.110000Z",
+      "likedBy": [],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-patrick.png"
+    },
+    {
+      "text": "Aprilia won 5 of the first 7 races this year but Ducati’s clawing back fast. Constructors’ title race is tighter than people think.",
+      "series": "MotoGP",
+      "types": [
+        "Prediction"
+      ],
+      "username": "pit_patrick",
+      "createdAt": "2026-07-06T12:35:45.035000Z",
+      "likedBy": [
+        "itsjanesmith",
+        "sarah_trackside"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-patrick.png"
+    },
+    {
+      "text": "Spa is the one circuit where I’d back Hamilton over anyone on the grid right now. He already has six wins there and even if it rains even a little in the Ardennes, I think we see Lewis pull off something special before the summer break.",
+      "series": "F1",
+      "types": [
+        "Prediction"
+      ],
+      "username": "itsjanesmith",
+      "createdAt": "2026-07-06T12:38:16.084000Z",
+      "likedBy": [
+        "pit_patrick",
+        "sarah_trackside"
+      ],
+      "dislikedBy": [
+        "franco11"
+      ],
+      "authorProfilePicture": null
+    },
+    {
+      "text": "Everyone’s hyping Antonelli’s championship lead but take away DNFs and both Russell and Hamilton are right there in the title fight. Mercedes are one more Spa mechanical failure away from a genuine crisis.",
+      "series": "F1",
+      "types": [
+        "HotTake"
+      ],
+      "username": "itsjanesmith",
+      "createdAt": "2026-07-06T12:38:29.778000Z",
+      "likedBy": [],
+      "dislikedBy": [],
+      "authorProfilePicture": null
+    },
+    {
+      "text": "With São Paulo up next and only 4 points separating Toyota’s #7 crew from BMW in the driver’s standings, I think this is where the title fight really opens up. Interlagos has thrown up chaos before and neither side can afford even one bad stop with the gap this tight.",
+      "series": "WEC",
+      "types": [
+        "Prediction"
+      ],
+      "username": "itsjanesmith",
+      "createdAt": "2026-07-06T12:39:16.710000Z",
+      "likedBy": [
+        "sarah_trackside"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": null
+    },
+    {
+      "text": "The FIA scrapping public BoP tables this year is going to make every result feel murkier than it should. Fans used to be able to see exactly why a manufacturer was quick or slow at a given track, now we’re just left guessing. Understand why they don’t want speculation but transparency mattered more to the fanbase than they’re giving credit for.",
+      "series": "WEC",
+      "types": [
+        "TechTalk"
+      ],
+      "username": "itsjanesmith",
+      "createdAt": "2026-07-06T12:39:36.451000Z",
+      "likedBy": [
+        "pit_patrick",
+        "franco11"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": null
+    },
+    {
+      "text": "Razgatlıoğlu jumping straight to MotoGP from World Superbike was a bold call. Still not sure it pays off this season.",
+      "series": "MotoGP",
+      "types": [
+        "HotTake"
+      ],
+      "username": "itsjanesmith",
+      "createdAt": "2026-07-06T12:39:59.635000Z",
+      "likedBy": [
+        "franco11"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": null
+    },
+    {
+      "text": "Márquez cutting the gap to 40 points after Brno has me thinking he’s the real threat now, not Bezzecchi. Sachsenring suits him too.",
+      "series": "MotoGP",
+      "types": [
+        "Prediction"
+      ],
+      "username": "itsjanesmith",
+      "createdAt": "2026-07-06T12:40:19.738000Z",
+      "likedBy": [
+        "franco11",
+        "sarah_trackside"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": null
+    },
+    {
+      "text": "Mclaren winning the last two Constructors’ titles and now scrapping for third place with Red Bull says everything about how brutal this regulation reset has been. They are approximately half a second to a full second off Mercedes. This is poor from the reigning champions. Piastri’s Japan podium got treated like a statement but it was just the first time all season Mercedes didn’t lock out the front two.",
+      "series": "F1",
+      "types": [
+        "HotTake"
+      ],
+      "username": "franco11",
+      "createdAt": "2026-07-06T12:42:17.659000Z",
+      "likedBy": [
+        "itsjanesmith"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-franco.png"
+    },
+    {
+      "text": "One of the big stories of this regulation reset is how far Williams and Mclaren have fallen pace-wise despite running the same Mercedes power unit as the works team. If two customer teams with the exact same engine can be off by nearly a second, that tells you how much of Mercedes’s advantage this year is chassis integration and software, not just raw power unit performance.",
+      "series": "F1",
+      "types": [
+        "TechTalk"
+      ],
+      "username": "franco11",
+      "createdAt": "2026-07-06T12:42:37.765000Z",
+      "likedBy": [
+        "pit_patrick",
+        "itsjanesmith"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-franco.png"
+    },
+    {
+      "text": "The Full Course Yellow in the closing stages of Le Mans completely flipped the race for Toyota. Wild how one call under yellow can undo 23 hours of racing for BMW.",
+      "series": "WEC",
+      "types": [
+        "GrandPrix"
+      ],
+      "username": "franco11",
+      "createdAt": "2026-07-06T12:43:43.494000Z",
+      "likedBy": [],
+      "dislikedBy": [
+        "pit_patrick",
+        "itsjanesmith"
+      ],
+      "authorProfilePicture": "/uploads/profiles/demo-franco.png"
+    },
+    {
+      "text": "Genesis are new to Hypercar but I wouldn’t be shocked if they sneak a podium at São Paulo. Interlagos is unpredictable enough that a fresh manufacturer with nothing to lose could catch everyone out.",
+      "series": "WEC",
+      "types": [
+        "Prediction"
+      ],
+      "username": "franco11",
+      "createdAt": "2026-07-06T12:43:55.547000Z",
+      "likedBy": [],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-franco.png"
+    },
+    {
+      "text": "Ogura’s first premier class win at Assen defines how solid he has been all year. Without much fanfare, watching him finally break through felt earned rather than lucky. Álex Márquez winning at Jerez for Gresini earlier in the year told the same story. This season has had way more different winners than usual.",
+      "series": "MotoGP",
+      "types": [
+        "GrandPrix"
+      ],
+      "username": "franco11",
+      "createdAt": "2026-07-06T12:44:47.044000Z",
+      "likedBy": [],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-franco.png"
+    },
+    {
+      "text": "Caught the Harley-Davidson Bagger World Cup support race this year and it’s a genuinely fun addition to a MotoGP weekend. Different bikes, different racing style, but the crowd reaction trackside was just as loud as for the main event.",
+      "series": "MotoGP",
+      "types": [
+        "TrackReport"
+      ],
+      "username": "franco11",
+      "createdAt": "2026-07-06T12:45:04.876000Z",
+      "likedBy": [
+        "pit_patrick",
+        "itsjanesmith"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-franco.png"
+    },
+    {
+      "text": "Loved watching the midfield scrap at Silverstone with Racing Bulls, Audi and Alpine all getting crucial world championship points. Gasly’s been the quiet standout there all season for Alpine and Lawson also had some strong performances for Racing Bulls too.",
+      "series": "F1",
+      "types": [
+        "GrandPrix"
+      ],
+      "username": "sarah_trackside",
+      "createdAt": "2026-07-06T12:50:54.757000Z",
+      "likedBy": [
+        "pit_patrick"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-sarah.png"
+    },
+    {
+      "text": "Williams have the Mercedes engine but only 11 points to show for it in the points. Spa’s long straights could finally be the circuit where that power advantage translates into a proper result for Albon or Sainz.",
+      "series": "F1",
+      "types": [
+        "Prediction"
+      ],
+      "username": "sarah_trackside",
+      "createdAt": "2026-07-06T12:51:03.875000Z",
+      "likedBy": [
+        "franco11"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-sarah.png"
+    },
+    {
+      "text": "Toyota winning Le Mans by 11 seconds after 24 hours of racing is proof this title race is going to come down to the wire. Anyone saying the championship is already decided isn’t paying attention.",
+      "series": "WEC",
+      "types": [
+        "HotTake"
+      ],
+      "username": "sarah_trackside",
+      "createdAt": "2026-07-06T12:51:17.411000Z",
+      "likedBy": [],
+      "dislikedBy": [
+        "franco11"
+      ],
+      "authorProfilePicture": "/uploads/profiles/demo-sarah.png"
+    },
+    {
+      "text": "TF Sport’s Corvette going from 17th on the grid to an LMGT3 win at Le Mans is one of the best strategy stories of the season. 32-point championship lead now to show for it.",
+      "series": "WEC",
+      "types": [
+        "TrackReport"
+      ],
+      "username": "sarah_trackside",
+      "createdAt": "2026-07-06T12:51:26.148000Z",
+      "likedBy": [
+        "franco11"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-sarah.png"
+    },
+    {
+      "text": "This is the last season before MotoGP moves to 850cc engines in 2027. Every setup decision teams make this year is still built around getting the most out of the current 1000cc package, which makes some of the tyre and fuel strategy calls we’re seeing right now genuinely fascinating – teams have nothing to gain long term from experimenting with next year’s philosophy mid-season.",
+      "series": "MotoGP",
+      "types": [
+        "TechTalk"
+      ],
+      "username": "sarah_trackside",
+      "createdAt": "2026-07-06T12:51:43.538000Z",
+      "likedBy": [
+        "pit_patrick"
+      ],
+      "dislikedBy": [
+        "franco11"
+      ],
+      "authorProfilePicture": "/uploads/profiles/demo-sarah.png"
+    },
+    {
+      "text": "Bezzecchi getting suspended for hitting a marshal was the right call no matter how good his season’s been. Big talent, but that kind of reaction on track can’t just get waved off because he’s a title contender.",
+      "series": "MotoGP",
+      "types": [
+        "HotTake"
+      ],
+      "username": "sarah_trackside",
+      "createdAt": "2026-07-06T12:51:54.108000Z",
+      "likedBy": [
+        "pit_patrick",
+        "franco11"
+      ],
+      "dislikedBy": [],
+      "authorProfilePicture": "/uploads/profiles/demo-sarah.png"
+    }
+  ],
+  "follows": [
+    {
+      "follower": "pit_patrick",
+      "following": "itsjanesmith"
+    },
+    {
+      "follower": "pit_patrick",
+      "following": "franco11"
+    },
+    {
+      "follower": "pit_patrick",
+      "following": "sarah_trackside"
+    },
+    {
+      "follower": "itsjanesmith",
+      "following": "pit_patrick"
+    },
+    {
+      "follower": "itsjanesmith",
+      "following": "franco11"
+    },
+    {
+      "follower": "franco11",
+      "following": "itsjanesmith"
+    },
+    {
+      "follower": "sarah_trackside",
+      "following": "pit_patrick"
+    },
+    {
+      "follower": "sarah_trackside",
+      "following": "itsjanesmith"
+    }
+  ]
+}

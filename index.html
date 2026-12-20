@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>MotorTalk</title>
+
+        <!-- Favicon displayed on the browser tab -->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+        <!-- Google fonts imported (Inter and Rajdhani) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Single stylesheet used for the whole site -->
+        <link rel="stylesheet" href="css_files/styles.css">
+    </head>
+
+    <body>
+
+        <!-- Website header consisting of a race series selector, logged-in user info, logo, main nav and search (handled in theme.js, signup_login.js, navigation.js) -->
+        <header>
+
+            <div class="container" id="header-contents">
+
+                <div id="header-section-one">
+
+                    <!-- Changes the website's accent colour, logo and race data to match the selected series (handled in theme.js, raceweekend.js) -->
+                    <select class="race-series-dropdown" id="series-select">
+                        <option value="WEC">World Endurance Racing (WEC)</option>
+                        <option value="F1">Formula 1 (F1)</option>
+                        <option value="MotoGP">Motorcycle Grand Prix (MotoGP)</option>
+                    </select>
+
+                    <!-- Shows the current login state; clicking the avatar/username opens the logged-in user's Garage (user profile) (handled in signup_login.js, profile.js) -->
+                    <div class="small-user-detail">
+                        <img id="small-profile-pic" src="assets/profile.png">
+                        <p>No user</p>
+                        <button class="log-btn" id="log-btn">Sign Up / Log In</button>
+                    </div>
+
+                </div>
+
+
+                <div id="header-section-two">
+                    <img class="website-logo" src="assets/website_logo.png" alt="MotorTalk Logo">
+
+                    <!-- Main navigation links: switch between the Feed view and your own Garage(profile) (handled in navigation.js)-->
+                    <nav class="header-navigation">
+                        <ul>
+                            <li id="nav-feed">FEED</li>
+                            <li id="nav-garage">GARAGE</li>
+                        </ul>
+
+                        <!-- Search by username or by post content (handled in navigation.js)-->
+                        <div class="filter-bar">
+                            <select class="search-by">
+                                <option value="by-username">Search Username</option>
+                                <option value="by-content">Search Content</option>
+                            </select>
+
+                            <input type="text" placeholder="Search here...">
+                            <button class="search-btn">SEARCH</button>
+                        </div>
+                    </nav>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main>
+
+            <div class="container" id="main-contents">
+
+                <!-- Scrollable Sidebar consisting of next race info and weather for the currently selected race series, sticky while scrolling (handled in raceweekend.js) -->
+                <aside id="sidebar">
+                    <div class="sidebar-panel">
+                        <img class="race-series-logo" src="assets/wec.png">
+
+                        <p id="race-name"></p>
+                        <p id="race-circuit"></p>
+                        <p id="race-date"></p>
+                        <p id="race-time"></p>
+                        <p id="race-weather"></p>
+
+                        <img id="sidebar-scene" src="assets/wecscene.gif" alt="Scene">
+                    </div>
+                </aside>
+
+                <!-- Main feed area: swaps between Recommended/Following, Search results, and the Profile/Garage view. -->
+                <!-- Only one of these views is visible at a time; JavaScript in navigation.js toggles the 'hidden' class -->
+                <div id="feed-container">
+
+                    <div id="feed-tabs">
+                        <span class="feed-tab active" id="tab-recommended">RECOMMENDED</span>
+                        <span class="feed-tab" id="tab-following">FOLLOWING</span>
+                        <button id="new-post-btn">NEW POST</button>
+                    </div>
+
+                    <!-- Error shown for users not logged in trying to post-->
+                    <span class="field-error" id="new-post-nav-error"></span>
+
+                    <!-- Recommended feed: every post matching the selected series, from any user except yourself (handled in posts.js) -->
+                    <div id="recommended-feed">
+
+                    </div>
+
+                    <!-- Following feed: posts from users you follow, filtered by the selected race series (handled in posts.js) -->
+                    <div class="hidden" id="following-feed">
+
+                    </div>
+
+                    <!-- Search results: populated by JavaScript with either user cards or post cards depending on the search type (handled in navigation.js, follow.js, profile.js) -->
+                    <div class="hidden" id="search-results-view">
+                        <button id="back-from-search">← Back</button>
+                        <h2 id="search-results-title">Search Results</h2>
+                        <span class="field-error" id="follow-error"></span>
+                        <div id="search-results-list">
+
+                        </div>
+                    </div>
+
+                    <!-- Profile/Garage: shared view for both other users'profile and your own profile -->
+                    <!-- JavaScript in profile.js shows "Edit Profile" for your own profile or "Follow/Unfollow" for anyone else -->
+                    <div class="hidden" id="user-profile-view">
+                        <button id="back-from-profile">← Back</button>
+                        <p id="profile-login-required" class="no-results hidden">Please log in to view your profile.</p>
+                        <div class="profile-header">
+                            <img id="profile-avatar" src="" alt="avatar">
+                            <h2 id="profile-username"></h2>
+                            <p id="profile-stats"></p>
+                            <p id="profile-team"></p>
+                            <p id="profile-series"></p>
+                            <p id="profile-bio"></p>
+                            <div class="profile-action-buttons">
+                                <button id="change-picture-btn" class="hidden">Change Picture</button>
+                                <button id="remove-picture-btn" class="hidden">Remove Picture</button>
+                                <button id="follow-unfollow-btn"></button>
+                            </div>
+                            <span class="field-error" id="profile-follow-error"></span>
+                            <input type="file" id="change-picture-input" accept="image/*" class="hidden">
+                        </div>
+
+                        <div id="profile-posts">
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Website footer consisting of contact links, socials and dark/light mode toggle handled in theme.js -->
+        <footer>
+
+            <div class="container" id="footer-contents">
+
+                <div id="footer-section-one">
+                    <img class="website-logo" src="assets/website_logo.png" alt="MotorTalk Logo">
+
+                    <div class="footer-links">
+                        <h2>FACING ISSUES?</h2>
+                        <ul>
+                            <li><a href="mailto:motortalk001@gmail.com">Email</a></li>
+                            <li><a href="https://maps.app.goo.gl/gn4rSHtj25C56yxL6" target="_blank">Address</a></li>
+                            <li><a href="#">Help</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-links">
+                        <h2>FOLLOW US</h2>
+                        <ul>
+                            <li><a href="https://www.instagram.com/motortalk001/" target="_blank">Instagram</a></li>
+                            <li><a href="https://x.com/motortalk001" target="_blank">X (Twitter)</a></li>
+                            <li><a href="https://www.youtube.com/@MotorTalk-t5z" target="_blank">Youtube</a></li>
+                            <li><a href="https://www.tiktok.com/@motortalk001?is_from_webapp=1&sender_device=pc" target="_blank">Tiktok</a></li>
+                        </ul>
+                    </div>
+
+                    <button id="toggle-theme">🌙 Dark Mode</button>
+
+                </div>
+
+                <div id="footer-section-two">
+
+                    <div class="copyright">
+                        <p>&copy;2026 MOTORTALK. ALL RIGHTS RESERVED.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+        <!-- Sign up / log in  modal - two tabs sharing one overlay (handled in modals.js, signup_login.js) -->
+        <div class="modal-overlay hidden" id="sign-modal">
+
+            <div class="modal-box">
+                <div id="sign-tabs">
+                    <span class="sign-tab active" id="tab-signup" >SIGN UP</span>
+                    <span class="sign-tab" id="tab-login" >LOG IN</span>
+                </div>
+
+                <span id="close-modal-btn">&times;</span>
+
+                <div id="sign-up">
+
+                    <label>Full Name<br><input id="signup-fullname" type="text">
+                        <span class="field-error" id="fullname-error"></span>
+                    </label>
+
+                    <label>
+                        Age<br><input id="signup-age" type="number" min="16" max="120">
+                        <span class="field-error" id="age-error"></span>
+                    </label>
+
+                    <label>Email<br><input id="signup-email" type="text">
+                        <span class="field-error" id="email-error"></span>
+                    </label>
+
+                    <label>Username<br><input id="signup-username" type="text">
+                        <span class="field-error" id="signup-username-error"></span>
+                    </label>
+
+                    <label>Favourite Race Series<br>
+                        <select id="signup-series">
+                            <option value="">Choose</option>
+                            <option value="WEC">World Endurance Racing (WEC)</option>
+                            <option value="F1">Formula 1 (F1)</option>
+                            <option value="MotoGP">Motorcycle Grand Prix (MotoGP)</option>
+                        </select>
+                        <span class="field-error" id="series-error"></span>
+                    </label>
+
+                    <label>Favourite Team<br>
+                        <input id="signup-team" type="text">
+                        <span class="field-error" id="team-error"></span>
+                    </label>
+
+                    <label>Password<br><input id="signup-password" type="password">
+                        <span class="field-error" id="signup-password-error"></span>
+                    </label>
+
+                    <label>Re-enter Password<br><input id="signup-re-enter-password" type="password">
+                        <span class="field-error" id="signup-passwordreentered-error"></span>
+                    </label>
+
+                    <span class="field-error" id="signup-error"></span>
+                    <span class="field-error" id="signup-success"></span>
+                    <input type="submit" value="SIGN UP">
+
+                </div>
+
+                <div id="log-in" class="hidden">
+
+                    <label>Username<br><input id="login-username" type="text">
+                        <span class="field-error" id="login-username-error"></span>
+                    </label>
+
+                    <label>Password<br><input id="login-password" type="password">
+                        <span class="field-error" id="login-password-error"></span>
+                    </label>
+
+                    <span class="field-error" id="login-error"></span>
+                    <span class="field-error" id="login-success"></span>
+                    <input type="submit" value="LOG IN">
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- New post modal - text, series tag (single-select), type tags (multi-select), optional photo (handled in modals.js) -->
+        <div class="modal-overlay hidden" id="new-post-modal">
+            <div class="modal-box">
+                <div class="new-post-modal-header">
+                    <h2>NEW POST</h2>
+                    <span id="close-new-post-btn">&times;</span>
+                </div>
+
+                <div class="new-post-header">
+                    <img class="new-post-avatar" id="new-post-avatar" src="assets/profile.png" alt="avatar">
+                    <span class="new-post-username" id="new-post-username">Username</span>
+                </div>
+
+                <textarea id="new-post-text" placeholder="Type here..." rows="6"></textarea>
+                <span class="field-error" id="text-error"></span>
+
+                <div class="new-post-tags">
+
+                    <div id="new-post-series">
+                        <span class="tag-option-series" data-series="WEC">WEC</span>
+                        <span class="tag-option-series" data-series="F1">F1</span>
+                        <span class="tag-option-series" data-series="MotoGP">MotoGP</span>
+                    </div>
+                    <span class="field-error" id="new-post-series-error"></span>
+
+                    <div id="new-post-type-tags">
+                        <span class="tag-option" data-type="GrandPrix">Grand Prix</span>
+                        <span class="tag-option" data-type="HotTake">Hot Take</span>
+                        <span class="tag-option" data-type="Prediction">Prediction</span>
+                        <span class="tag-option" data-type="TechTalk">TechTalk</span>
+                        <span class="tag-option" data-type="TrackReport">TrackReport</span>
+                    </div>
+                
+                </div>
+
+                <input type="file" id="new-post-image-input" accept="image/*" class="hidden">
+                <img class="new-post-image-preview hidden" alt="preview">
+
+                <div class="new-post-action">
+
+                    <button id="new-post-photo-btn">📎 ATTACH PHOTO</button>
+                    <button id="new-post-submit-btn">POST</button>
+
+                </div>
+
+                <span class="field-error" id="new-post-error"></span>
+            </div>
+
+        </div>
+
+        <!-- PitWall LLM chat widget fixed to the bottom right corner of every view (handled in chat.js) -->
+        <div id="chat-widget">
+            <button id="chat-toggle">🗨️ PitWall</button>
+            <div id="chat-box" class="hidden">
+                <div id="chat-header">
+                    <span>🏎 PitWall - Ask anything about motorsport</span>
+                    <button id="chat-close">&times;</button>
+                </div>
+
+                <div id="chat-messages">
+
+                </div>
+
+                <div id="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask a question...">
+                    <button id="chat-send">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- All JavaScript handlings mentionned above are found in these files below -->
+        <!-- Frontend scripts (order matters as files rely on functions/variables declared in earlier ones) -->
+        <!-- e.g. currentUser from signup_login.js, buildPostCard() from theme.js, loadFeed()/loadRecommended() from posts.js -->
+        <script src="frontend_js_files/theme.js"></script>
+        <script src="frontend_js_files/navigation.js"></script>
+        <script src="frontend_js_files/signup_login.js"></script>
+        <script src="frontend_js_files/modals.js"></script>
+        <script src="frontend_js_files/posts.js"></script>
+        <script src="frontend_js_files/follow.js"></script>
+        <script src="frontend_js_files/profile.js"></script>
+        <script src="frontend_js_files/chat.js"></script>
+        <script src="frontend_js_files/raceweekend.js"></script>
+
+    </body>
+</html>

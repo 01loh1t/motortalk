@@ -1,0 +1,12 @@
+node_modules/
+.env
+
+# user uploads (the demo profile pictures are kept)
+backend/uploads/posts/*
+!backend/uploads/posts/.gitkeep
+backend/uploads/profiles/*
+!backend/uploads/profiles/demo-*.png
+
+.vscode/
+Thumbs.db
+.DS_Store
