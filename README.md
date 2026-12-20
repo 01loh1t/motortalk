@@ -5,7 +5,7 @@ A social network for motorsport fans, covering **F1, WEC and MotoGP**. Users sig
 Built with **Node.js, Express and MongoDB**, with a plain HTML, CSS and JavaScript frontend (no frameworks).
 Built for **CST2120 – Web Applications and Databases** (Middlesex University Mauritius, Year 2, 2026).
 
-### ▶ [Try the live demo](https://motortalk.onrender.com)
+### ▶ [Try the live demo](https://motortalk-5g0z.onrender.com)
 Log in as `pit_patrick` with the password `Demo1234`. It's hosted on Render's free plan, so the first load after a quiet period can take about a minute while the server wakes up.
 
 ![MotorTalk in WEC and MotoGP themes](docs/themes.png)

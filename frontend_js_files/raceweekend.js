@@ -7,6 +7,12 @@ function loadRaceWeekend(series){
     fetch('/raceweekend?series=' + series)
     .then(response => response.json())
     .then(data =>{
+        // no data is stored yet for this series (e.g. no API key on the server)
+        if(!data || !data.raceName){
+            document.getElementById('race-name').textContent = 'Schedule unavailable';
+            ['race-circuit', 'race-date', 'race-time', 'race-weather'].forEach(id => document.getElementById(id).textContent = '');
+            return;
+        }
         document.getElementById('race-name').textContent = data.raceName;
         document.getElementById('race-circuit').textContent = data.circuit;
         document.getElementById('race-date').textContent = data.date;

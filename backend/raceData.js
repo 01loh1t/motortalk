@@ -11,132 +11,125 @@
 import { database } from './db.js';
 import { circuitCoordinates } from './data/circuitCoordinates.js';
 
-async function fetchAndStoreRaceData(){
+// Each series is handled separately, so one failing API (or a missing key) does not stop the others.
+// If the current season has no races left (e.g. in December), next season's calendar is checked instead.
+
+// formats a race start into "HH:MM UTC", or returns the fallback text when no time is known
+function formatRaceTime(dateTime, fallback){
+    return dateTime ? new Date(dateTime).toUTCString().slice(17, 22) + ' UTC' : fallback;
+}
+
+// returns "24°C, overcast clouds" for a location, or a fallback if there is no key or the request fails
+async function fetchWeather(lat, lon){
+    if(!process.env.WEATHER_API_KEY) return 'Weather unavailable';
     try{
-        // F1
-        const f1Response = await fetch('https://api.jolpi.ca/ergast/f1/current/races/?format=json');
-        const f1Data = await f1Response.json();
-        const f1Races = f1Data.MRData.RaceTable.Races;
-        const today = new Date();
-
-        // only races that have not happened yet are considered, then sorted so the very next one is first
-        // a plain .find() was tried originally but that just grabs the first match in whatever the API returns them, which is not necessarily the soonest.
-        const futureF1Races = f1Races.filter(race => new Date(race.date) > today);
-        const nextF1Race = futureF1Races.sort((a, b) => new Date(a.date) - new Date(b.date))[0];
-
-        if(nextF1Race){
-            // Jolpica returns coordinates directly, so circuitCoordinates.js is not needed here
-            const lat = nextF1Race.Circuit.Location.lat;
-            const lon = nextF1Race.Circuit.Location.long;
-
-            const weatherResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${process.env.WEATHER_API_KEY}&units=metric`);
-            const weatherData = await weatherResponse.json();
-
-            await database.collection('raceweekend').updateOne(
-                { series: 'F1' },
-                { $set: {
-                    series: 'F1',
-                    raceName: nextF1Race.raceName,
-                    circuit: nextF1Race.Circuit.circuitName,
-                    location: `${nextF1Race.Circuit.Location.locality}, ${nextF1Race.Circuit.Location.country}`,
-                    date: nextF1Race.date,
-                    time: nextF1Race.time ? new Date(`${nextF1Race.date}T${nextF1Race.time}`).toUTCString().slice(17, 22) + ' UTC' : 'TBC',
-                    weather: `${Math.round(weatherData.main.temp)}°C, ${weatherData.weather[0].description}`,
-                    updatedAt: new Date()
-                }},
-                { upsert: true } // creates the document on the first run, updates it on every run after
-            );
-            console.log('F1 race data stored successfully');
-        }
-
-        // WEC
-        const wecResponse = await fetch('https://api.ocblacktop.com/v1/wec/events?season=2026', {
-            headers: { 'x-api-key': process.env.BLACKTOP_API_KEY }
-        });
-        const wecData = await wecResponse.json();
-
-        // Blacktop marks race weekends with a "scheduled" status
-        // this filters out ones that have already completed, on top of the date check
-        const futureWECRaces = wecData.data.filter(race =>
-            new Date(race.dateStart) > today && race.status === 'scheduled'
-        );
-        const nextWECRace = futureWECRaces.sort((a, b) => new Date(a.dateStart) - new Date(b.dateStart))[0];
-
-        if(nextWECRace){
-
-            // Blacktop does not return coordinates, so the circuit name is looked up in backend/data/circuitCoordinates.js
-            // {0,0} is a safe fallback if a circuit name is ever missing from that table
-            const circuitName = nextWECRace.location.name;
-            const coords = circuitCoordinates[circuitName] || { lat: 0, lon: 0 };
-
-            // A race weekend has many sessions such as practice, qualifying and actual race
-            // This finds the actual race session specifically so the sidebar shows the right start time
-            const raceSession = nextWECRace.schedule && nextWECRace.schedule.find(s =>
-                s.type === 'race' || s.name.toLowerCase().includes('race')
-            );
-            const raceTime = raceSession ? new Date(raceSession.startTime).toUTCString().slice(17, 22) + ' UTC' : 'Check official WEC calendar';
-
-            const wecWeatherResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${coords.lat}&lon=${coords.lon}&appid=${process.env.WEATHER_API_KEY}&units=metric`);
-            const wecWeatherData = await wecWeatherResponse.json();
-
-            await database.collection('raceweekend').updateOne(
-                { series: 'WEC' },
-                { $set: {
-                    series: 'WEC',
-                    raceName: nextWECRace.name,
-                    circuit: circuitName,
-                    location: `${nextWECRace.location.city}, ${nextWECRace.location.country.name}`,
-                    date: nextWECRace.dateStart,
-                    time: raceTime,
-                    weather: `${Math.round(wecWeatherData.main.temp)}°C, ${wecWeatherData.weather[0].description}`,
-                    updatedAt: new Date()
-                }},
-                { upsert: true }
-            );
-            console.log('WEC race data stored successfully');
-        }
-
-        // MotoGP
-        // MotoGP follows the same pattern as WEC above since both use the Blacktop API
-        const motoGPResponse = await fetch('https://api.ocblacktop.com/v1/moto-gp/events?season=2026', {
-            headers: { 'x-api-key': process.env.BLACKTOP_API_KEY }
-        });
-        const motoGPData = await motoGPResponse.json();
-        const futureMotoGPRaces = motoGPData.data.filter(race =>
-            new Date(race.dateStart) > today && race.status === 'scheduled'
-        );
-        const nextMotoGPRace = futureMotoGPRaces.sort((a, b) => new Date(a.dateStart) - new Date(b.dateStart))[0];
-
-        if(nextMotoGPRace){
-            const circuitName = nextMotoGPRace.location.name;
-            const coords = circuitCoordinates[circuitName] || { lat: 0, lon: 0 };
-
-            const raceSession = nextMotoGPRace.schedule && nextMotoGPRace.schedule.find(s =>
-                s.type === 'race' || s.name.toLowerCase().includes('race')
-            );
-            const raceTime = raceSession ? new Date(raceSession.startTime).toUTCString().slice(17, 22) + ' UTC' : 'Check official MotoGP calendar';
-
-            const motoGPWeatherResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${coords.lat}&lon=${coords.lon}&appid=${process.env.WEATHER_API_KEY}&units=metric`);
-            const motoGPWeatherData = await motoGPWeatherResponse.json();
-
-            await database.collection('raceweekend').updateOne(
-                { series: 'MotoGP' },
-                { $set: {
-                    series: 'MotoGP',
-                    raceName: nextMotoGPRace.name,
-                    circuit: circuitName,
-                    location: `${nextMotoGPRace.location.city}, ${nextMotoGPRace.location.country.name}`,
-                    date: nextMotoGPRace.dateStart,
-                    time: raceTime,
-                    weather: `${Math.round(motoGPWeatherData.main.temp)}°C, ${motoGPWeatherData.weather[0].description}`,
-                    updatedAt: new Date()
-                }},
-                { upsert: true }
-            );
-            console.log('MotoGP race data stored successfully');
-        }
+        const weatherResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${process.env.WEATHER_API_KEY}&units=metric`);
+        const weatherData = await weatherResponse.json();
+        return `${Math.round(weatherData.main.temp)}°C, ${weatherData.weather[0].description}`;
     }catch(error){
-        console.error('Error fetching race data:', error);
+        return 'Weather unavailable';
+    }
+}
+
+// saves one series' next race into the raceweekend collection
+// upsert creates the document on the first run, and updates it on every run after
+async function storeRace(series, race){
+    await database.collection('raceweekend').updateOne(
+        { series: series },
+        { $set: { series: series, ...race, updatedAt: new Date() } },
+        { upsert: true }
+    );
+    console.log(`${series} race data stored successfully`);
+}
+
+// only races that have not happened yet are considered, then sorted so the very next one is first
+// a plain .find() was tried originally but that just grabs the first match in whatever order the API returns them,
+// which is not necessarily the soonest.
+function pickNextRace(races, getDate, isScheduled = () => true){
+    const today = new Date();
+    return races
+        .filter(race => new Date(getDate(race)) > today && isScheduled(race))
+        .sort((a, b) => new Date(getDate(a)) - new Date(getDate(b)))[0];
+}
+
+// F1 data comes from Jolpica (free, no API key needed)
+async function fetchF1(){
+    const year = new Date().getFullYear();
+    let nextF1Race;
+    for(const season of [year, year + 1]){
+        const f1Response = await fetch(`https://api.jolpi.ca/ergast/f1/${season}/races/?format=json`);
+        const f1Data = await f1Response.json();
+        nextF1Race = pickNextRace(f1Data.MRData.RaceTable.Races, race => race.date);
+        if(nextF1Race) break;
+    }
+    if(!nextF1Race) return;
+
+    // Jolpica returns coordinates directly, so circuitCoordinates.js is not needed here
+    const location = nextF1Race.Circuit.Location;
+    await storeRace('F1', {
+        raceName: nextF1Race.raceName,
+        circuit: nextF1Race.Circuit.circuitName,
+        location: `${location.locality}, ${location.country}`,
+        date: nextF1Race.date,
+        time: nextF1Race.time ? formatRaceTime(`${nextF1Race.date}T${nextF1Race.time}`) : 'TBC',
+        weather: await fetchWeather(location.lat, location.long)
+    });
+}
+
+// WEC and MotoGP both come from Blacktop (needs an API key), so they share this function
+// apiPath is 'wec' or 'moto-gp'
+async function fetchBlacktopSeries(series, apiPath){
+    if(!process.env.BLACKTOP_API_KEY){
+        console.log(`${series} race data skipped: no BLACKTOP_API_KEY set`);
+        return;
+    }
+
+    const year = new Date().getFullYear();
+    let nextRace;
+    for(const season of [year, year + 1]){
+        const response = await fetch(`https://api.ocblacktop.com/v1/${apiPath}/events?season=${season}`, {
+            headers: { 'x-api-key': process.env.BLACKTOP_API_KEY }
+        });
+        const data = await response.json();
+        // Blacktop marks race weekends with a "scheduled" status, which filters out completed ones on top of the date check
+        nextRace = pickNextRace(data.data || [], race => race.dateStart, race => race.status === 'scheduled');
+        if(nextRace) break;
+    }
+    if(!nextRace) return;
+
+    // Blacktop does not return coordinates, so the circuit name is looked up in backend/data/circuitCoordinates.js
+    // {0,0} is a safe fallback if a circuit name is ever missing from that table
+    const circuitName = nextRace.location.name;
+    const coords = circuitCoordinates[circuitName] || { lat: 0, lon: 0 };
+
+    // A race weekend has many sessions such as practice, qualifying and the actual race
+    // This finds the race session specifically so the sidebar shows the right start time
+    const raceSession = nextRace.schedule && nextRace.schedule.find(session =>
+        session.type === 'race' || session.name.toLowerCase().includes('race')
+    );
+
+    await storeRace(series, {
+        raceName: nextRace.name,
+        circuit: circuitName,
+        location: `${nextRace.location.city}, ${nextRace.location.country.name}`,
+        date: nextRace.dateStart,
+        time: formatRaceTime(raceSession && raceSession.startTime, `Check official ${series} calendar`),
+        weather: await fetchWeather(coords.lat, coords.lon)
+    });
+}
+
+async function fetchAndStoreRaceData(){
+    const jobs = [
+        ['F1', fetchF1],
+        ['WEC', () => fetchBlacktopSeries('WEC', 'wec')],
+        ['MotoGP', () => fetchBlacktopSeries('MotoGP', 'moto-gp')]
+    ];
+    for(const [series, job] of jobs){
+        try{
+            await job();
+        }catch(error){
+            console.error(`Error fetching ${series} race data:`, error.message);
+        }
     }
 }
 
